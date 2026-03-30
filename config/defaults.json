@@ -1,0 +1,72 @@
+{
+  // ── Proxy ───────────────────────────────────────────────────────────
+  // Puerto donde escucha el proxy local. Claude Code se conecta a 127.0.0.1:puerto.
+  "port": 3456,
+
+  // ── Providers ───────────────────────────────────────────────────────
+  // Cada provider define cómo conectarse a un modelo de LLM externo.
+  // Para añadir un provider: copia una entrada existente, cambia el nombre
+  // y ajusta host/basePath/modelPrefix/models.
+  "providers": {
+
+    // ── GLM (Zhipu AI) ──────────────────────────────────────────────
+    // Formato: Anthropic (puro). Endpoint: open.bigmodel.cn
+    "glm": {
+      // Activa o desactiva el provider. false = no se usa.
+      "enabled": false,
+
+      // Formato de la API del provider.
+      // "anthropic" = usa el protocolo de Anthropic directamente (sin traducción).
+      // "openai" = usa el protocolo de OpenAI (requiere traducción).
+      "format": "anthropic",
+
+      // Hostname del provider (sin https:// ni path).
+      "host": "open.bigmodel.cn",
+
+      // Path base de la API. Se antepone a las requests.
+      "basePath": "/api/paas/v4",
+
+      // Prefijos de nombre de modelo que se enrutan a este provider.
+      // Cualquier modelo que empiece por "glm-" irá aquí.
+      "modelPrefix": ["glm-"],
+
+      // Modelos disponibles. Cada uno aparecerá en el picker de /model.
+      "models": [
+        { "value": "glm-4-plus", "label": "GLM 4 Plus", "provider": "Zhipu AI" },
+        { "value": "glm-4-flash", "label": "GLM 4 Flash", "provider": "Zhipu AI" },
+        { "value": "glm-4-long", "label": "GLM 4 Long Context", "provider": "Zhipu AI" }
+      ]
+    },
+
+    // ── Xiaomi Mimo ──────────────────────────────────────────────────
+    // Formato: OpenAI (requiere traducción Anthropic ↔ OpenAI).
+    // Endpoint: api.xiaomi.com/v1/chat/completions
+    "mimo": {
+      "enabled": false,
+      "format": "openai",
+      "host": "api.xiaomi.com",
+      "basePath": "/v1",
+      "modelPrefix": ["mimo-"],
+      "models": [
+        { "value": "mimo-pro-vision", "label": "Mimo Pro Vision", "provider": "Xiaomi" },
+        { "value": "mimo-pro", "label": "Mimo Pro", "provider": "Xiaomi" }
+      ]
+    },
+
+    // ── MiniMax ─────────────────────────────────────────────────────
+    // Formato: Anthropic (puro). Endpoint: api.minimax.io/anthropic
+    "minimax": {
+      "enabled": false,
+      "format": "anthropic",
+      "host": "api.minimax.io",
+      "basePath": "/anthropic",
+      "modelPrefix": ["MiniMax-"],
+      "models": [
+        { "value": "MiniMax-M2.7", "label": "MiniMax M2.7", "provider": "MiniMax" },
+        { "value": "MiniMax-M2.7-highspeed", "label": "MiniMax M2.7 Highspeed", "provider": "MiniMax" },
+        { "value": "MiniMax-M2.5", "label": "MiniMax M2.5 (Code)", "provider": "MiniMax" },
+        { "value": "MiniMax-M2.5-highspeed", "label": "MiniMax M2.5 Highspeed", "provider": "MiniMax" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "model-router",
+  "description": "Route Claude Code to any LLM provider — Z.AI, Xiaomi MiMo, DeepSeek, Qwen and more. Config-driven proxy with automatic model picker injection.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Jose Gil-Arte",
+    "email": "josegilarte@gmail.com"
+  },
+  "repository": "https://github.com/josegilarte/model-router",
+  "license": "MIT",
+  "keywords": ["model", "proxy", "router", "openai", "chinese-models", "custom-provider", "mimo", "glm", "deepseek", "qwen"]
+}
