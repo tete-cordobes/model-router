@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "server",
+  "dolt_database": "model_router",
+  "project_id": "3996e2e8-4b67-4ebb-b1a7-92f773dcbb10"
+}
